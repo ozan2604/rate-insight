@@ -1,0 +1,9 @@
+[project]
+name = "rate-insight"
+version = "0.1.0"
+description = "Turkish interest and exchange rate data pipeline with a decision-support API."
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
