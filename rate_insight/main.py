@@ -3,20 +3,26 @@
 import sqlite3
 from collections.abc import Iterator
 from datetime import date
+from pathlib import Path
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, HTTPException, Query
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from rate_insight import __version__
 from rate_insight.analysis import daily_changes, latest_rates, rate_history
 from rate_insight.database import connect
 
+STATIC_DIR = Path(__file__).parent / "static"
+
 app = FastAPI(
     title="Rate Insight",
     description="Turkish interest and exchange rate data pipeline with a decision-support API.",
     version=__version__,
 )
+app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 
 class Rate(BaseModel):
@@ -50,7 +56,13 @@ Connection = Annotated[sqlite3.Connection, Depends(get_connection)]
 @app.get("/")
 def root() -> dict[str, str]:
     """Point visitors to the interactive API docs."""
-    return {"message": "Rate Insight API is running.", "docs": "/docs"}
+    return {"message": "Rate Insight API is running.", "docs": "/docs", "dashboard": "/dashboard"}
+
+
+@app.get("/dashboard", include_in_schema=False)
+def dashboard() -> FileResponse:
+    """Serve the dashboard page; its script reads the /rates endpoints."""
+    return FileResponse(STATIC_DIR / "dashboard.html")
 
 
 @app.get("/health")

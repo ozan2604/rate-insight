@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rate Insight Dashboard</title>
+  <link rel="stylesheet" href="/static/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js"
+          integrity="sha384-15+MaZPOQzB6LgzespevqKOM2SRE6r5627BhWsFOtm0OQQS0adbw35Gsmt3mxPVE"
+          crossorigin="anonymous" defer></script>
+  <script src="/static/dashboard.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Rate Insight</h1>
+      <p id="as-of" class="secondary">Turkish lira exchange rates from TCMB</p>
+    </header>
+
+    <p id="status" class="status" hidden></p>
+
+    <div id="content">
+      <section id="tiles" class="tiles" aria-label="Key rates"></section>
+
+      <section class="card">
+        <h2>Change since the previous bulletin</h2>
+        <p class="secondary">Selling rate, biggest rise first.</p>
+        <div class="legend">
+          <span><span class="swatch up"></span>Rose against TRY</span>
+          <span><span class="swatch down"></span>Fell against TRY</span>
+        </div>
+        <div id="changes-box" class="chart-box">
+          <canvas id="changes-chart" role="img" aria-label="Bar chart of daily change per currency"></canvas>
+        </div>
+        <details>
+          <summary>Show as table</summary>
+          <table id="changes-table"></table>
+        </details>
+      </section>
+
+      <div class="filters">
+        <label>Currency <select id="currency"></select></label>
+        <label>Range
+          <select id="days">
+            <option value="7">Last 7 bulletins</option>
+            <option value="30" selected>Last 30 bulletins</option>
+            <option value="90">Last 90 bulletins</option>
+          </select>
+        </label>
+      </div>
+
+      <section id="history-card" class="card">
+        <h2 id="history-title">Selling rate</h2>
+        <p id="history-subtitle" class="secondary"></p>
+        <div class="chart-box tall">
+          <canvas id="history-chart" role="img" aria-label="Line chart of the selling rate over time"></canvas>
+        </div>
+        <details>
+          <summary>Show as table</summary>
+          <table id="history-table"></table>
+        </details>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

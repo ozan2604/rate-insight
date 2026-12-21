@@ -11,7 +11,7 @@ its output checked against the numbers.
 - [x] Step 1: Project skeleton and FastAPI service
 - [x] Step 2: Data pipeline (TCMB rates into SQLite)
 - [x] Step 3: SQL analysis exposed through API endpoints
-- [ ] Step 4: Decision-support dashboard
+- [x] Step 4: Decision-support dashboard
 - [ ] Step 5: LLM commentary with output validation
 - [ ] Step 6: Tests, documentation and release
 
@@ -33,13 +33,18 @@ python -m rate_insight.pipeline --date 2026-12-18   # one past day
 python -m rate_insight.pipeline --days 30           # every bulletin of the last 30 days
 ```
 
-## Run the API
+## Run the API and the dashboard
 
 ```powershell
 uvicorn rate_insight.main:app --reload
 ```
 
-Then open http://127.0.0.1:8000/docs for the interactive API docs.
+- Dashboard: http://127.0.0.1:8000/dashboard
+- Interactive API docs: http://127.0.0.1:8000/docs
+
+The dashboard shows the latest USD, EUR and GBP rates, every currency's change
+since the previous bulletin, and the history of any currency. Each chart can
+also be read as a table. It reads the same API endpoints listed below.
 
 | Endpoint | Returns |
 |---|---|
