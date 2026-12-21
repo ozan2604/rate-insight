@@ -9,7 +9,7 @@ its output checked against the numbers.
 ## Roadmap
 
 - [x] Step 1: Project skeleton and FastAPI service
-- [ ] Step 2: Data pipeline (TCMB rates into SQLite)
+- [x] Step 2: Data pipeline (TCMB rates into SQLite)
 - [ ] Step 3: SQL analysis exposed through API endpoints
 - [ ] Step 4: Decision-support dashboard
 - [ ] Step 5: LLM commentary with output validation
@@ -26,6 +26,17 @@ pip install -r requirements.txt
 ```
 
 ## Run
+
+## Run
+
+Load the TCMB exchange rates into `data/rate_insight.db`:
+
+```powershell
+python -m rate_insight.pipeline
+python -m rate_insight.pipeline --date 2026-12-18
+```
+
+Start the API:
 
 ```powershell
 uvicorn rate_insight.main:app --reload
