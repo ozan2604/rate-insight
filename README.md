@@ -10,7 +10,7 @@ its output checked against the numbers.
 
 - [x] Step 1: Project skeleton and FastAPI service
 - [x] Step 2: Data pipeline (TCMB rates into SQLite)
-- [ ] Step 3: SQL analysis exposed through API endpoints
+- [x] Step 3: SQL analysis exposed through API endpoints
 - [ ] Step 4: Decision-support dashboard
 - [ ] Step 5: LLM commentary with output validation
 - [ ] Step 6: Tests, documentation and release
@@ -25,24 +25,28 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-## Run
-
-## Run
-
-Load the TCMB exchange rates into `data/rate_insight.db`:
+## Load data
 
 ```powershell
-python -m rate_insight.pipeline
-python -m rate_insight.pipeline --date 2026-12-18
+python -m rate_insight.pipeline                     # today's bulletin
+python -m rate_insight.pipeline --date 2026-12-18   # one past day
+python -m rate_insight.pipeline --days 30           # every bulletin of the last 30 days
 ```
 
-Start the API:
+## Run the API
 
 ```powershell
 uvicorn rate_insight.main:app --reload
 ```
 
 Then open http://127.0.0.1:8000/docs for the interactive API docs.
+
+| Endpoint | Returns |
+|---|---|
+| `GET /rates/latest` | Every currency from the most recent bulletin |
+| `GET /rates/changes` | Change in selling rate since the previous bulletin, biggest rise first |
+| `GET /rates/{currency_code}/history?days=30` | The most recent bulletins for one currency, oldest first |
+| `GET /health` | Service status and version |
 
 ## Test
 

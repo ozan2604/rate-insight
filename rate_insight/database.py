@@ -23,8 +23,13 @@ CREATE TABLE IF NOT EXISTS exchange_rates (
 
 
 def connect(db_path: Path | str = DEFAULT_DB_PATH) -> sqlite3.Connection:
-    """Open the database and make sure the table exists."""
-    conn = sqlite3.connect(db_path)
+    """Open the database and make sure the table exists.
+
+    FastAPI may open the connection and use it in different worker threads
+    during one request, so SQLite's same-thread check is turned off. Each
+    request still gets its own connection.
+    """
+    conn = sqlite3.connect(db_path, check_same_thread=False)
     conn.execute(SCHEMA)
     return conn
 
